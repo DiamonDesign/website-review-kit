@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website review kit · Write a reproducible issue</title>
+<style>
+*{box-sizing:border-box}body{margin:5vh auto;padding:0 6%;max-width:980px;background:#f6f5ee;color:#153835;font:17px/1.5 system-ui}a{color:#006458}h1{font-size:clamp(34px,6vw,64px);line-height:1.04;letter-spacing:-.05em}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px}label{font-weight:600}textarea,input,select,button{display:block;width:100%;margin-top:6px;border:1px solid #79958c;border-radius:8px;font:inherit;font-weight:400;padding:12px;background:white;color:inherit}button{background:#005e50;color:white;cursor:pointer}footer{margin:30px 0;border-top:1px solid;padding-top:20px}
+</style>
+<a href="es/" hreflang="es">Español</a>
+<h1>Report a website issue</h1>
+<p>One change per report. Use the affected device and remove private data and access tokens. Everything stays in this tab.</p>
+<form>
+<label>Page and element<input required placeholder="Pricing · annual plan button"></label>
+<label>Impact<select><option>Blocks a task</option><option>Has a workaround</option><option>Cosmetic</option></select></label>
+<label>Steps to reproduce<textarea required rows="3" placeholder="Choose annual billing, then tap Buy."></textarea></label>
+<label>Observed result<textarea required rows="3" placeholder="The monthly price appears."></textarea></label>
+<label>Expected result<textarea required rows="3" placeholder="The annual price should appear."></textarea></label>
+<label>Browser and viewport<input required></label>
+<button>Download report (.md)</button>
+</form>
+<footer>Need to point at the exact element? <a href="https://pautio.com/en/annotate-website/">Try the Pautio annotation demo</a> for WordPress and Astro. Both tools are by Gorka Aguirre.</footer>
+<script>
+const form=document.querySelector('form'),fields=[...form.querySelectorAll('input,textarea,select')];
+fields[5].value=innerWidth+' × '+innerHeight+' px · ';
+form.onsubmit=e=>{
+ e.preventDefault();
+ const report=fields.map(f=>'## '+f.parentNode.firstChild.textContent+'\n\n'+f.value.trim().split('\n').map(line=>'    '+line).join('\n')).join('\n\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([report+'\n'],{type:'text/markdown;charset=utf-8'}));
+ a.download='review.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></html>

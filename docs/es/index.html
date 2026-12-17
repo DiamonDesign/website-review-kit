@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Revisión web · Documenta un error</title>
+<style>
+*{box-sizing:border-box}body{margin:5vh auto;padding:0 6%;max-width:980px;background:#f6f5ee;color:#153835;font:17px/1.5 system-ui}a{color:#006458}h1{font-size:clamp(34px,6vw,64px);line-height:1.04;letter-spacing:-.05em}form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));gap:18px}label{font-weight:600}textarea,input,select,button{display:block;width:100%;margin-top:6px;border:1px solid #79958c;border-radius:8px;font:inherit;font-weight:400;padding:12px;background:white;color:inherit}button{background:#005e50;color:white;cursor:pointer}footer{margin:30px 0;border-top:1px solid;padding-top:20px}
+</style>
+<a href="../" hreflang="en">English</a>
+<h1>Documenta un error en una web</h1>
+<p>Un cambio por informe. Usa el dispositivo afectado y elimina datos privados y claves de acceso. Todo se queda en esta pestaña.</p>
+<form>
+<label>Página y elemento<input required placeholder="Precios · botón del plan anual"></label>
+<label>Impacto<select><option>Impide completar una tarea</option><option>Hay otra forma de hacerlo</option><option>Detalle visual</option></select></label>
+<label>Pasos para reproducirlo<textarea required rows="3" placeholder="Selecciono el pago anual y pulso Comprar."></textarea></label>
+<label>Qué ocurre<textarea required rows="3" placeholder="Aparece el precio mensual."></textarea></label>
+<label>Qué debería ocurrir<textarea required rows="3" placeholder="Debería aparecer el precio anual."></textarea></label>
+<label>Navegador y tamaño de ventana<input required></label>
+<button>Descargar informe (.md)</button>
+</form>
+<footer>¿Quieres señalar el elemento exacto? <a href="https://pautio.com/como-anotar-una-web/">Prueba la demo de anotaciones de Pautio</a> para WordPress y Astro. Ambas herramientas son de Gorka Aguirre.</footer>
+<script>
+const form=document.querySelector('form'),fields=[...form.querySelectorAll('input,textarea,select')];
+fields[5].value=innerWidth+' × '+innerHeight+' px · ';
+form.onsubmit=e=>{
+ e.preventDefault();
+ const report=fields.map(f=>'## '+f.parentNode.firstChild.textContent+'\n\n'+f.value.trim().split('\n').map(line=>'    '+line).join('\n')).join('\n\n');
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([report+'\n'],{type:'text/markdown;charset=utf-8'}));
+ a.download='review.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+</script></html>
